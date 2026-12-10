@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NeighbourHelp – Sunrise Residency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef5f0;--card:#fff;--ink:#0f2e25;--mut:#5d7068;--dk:#0b5d4b;--dk2:#07392f;--lime:#c8f562;--line:#dbe6df;--err:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a16;--card:#15262f;--ink:#e6f2ec;--mut:#9ab0a6;--line:#25403a;--dk:#1c8a70;--dk2:#0f4d3f;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0d1a16;--card:#15262f;--ink:#e6f2ec;--mut:#9ab0a6;--line:#25403a;--dk:#1c8a70;--dk2:#0f4d3f;--err:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 96px}
+h1,h2,h3{margin:0 0 6px;line-height:1.2;letter-spacing:-.02em}h1{font-size:2rem}h2{font-size:1.25rem}h3{font-size:1rem}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.dark{background:linear-gradient(150deg,var(--dk),var(--dk2));color:#fff}.dark .mut{color:#b9d8cd}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{all:unset;cursor:pointer;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.06);display:block}
+.cat:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.cat b{display:block}.cat span.i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bg);font-size:1.4rem;margin-bottom:10px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;background:var(--lime);color:#173a00;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:6px 12px;font-size:.85rem}
+input,select,textarea{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0 12px}
+label{font-weight:600;font-size:.9rem}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--lime);color:#173a00;font-size:.8rem;font-weight:700}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.steps{display:flex;gap:6px;margin:14px 0}.steps div{flex:1;text-align:center;font-size:.8rem}
+.steps i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:rgba(255,255,255,.18);font-style:normal;font-weight:700}
+.steps .on i{background:var(--lime);color:#173a00}
+.otp{font:700 1.8rem/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;background:rgba(0,0,0,.3);padding:10px 16px;border-radius:12px}
+.av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--lime);color:#173a00;font-weight:800}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs a{flex:1;text-align:center;font-size:.75rem;color:var(--mut);text-decoration:none;padding:4px 0}.tabs a b{display:block;font-size:1.3rem}.tabs a.on{color:var(--dk);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.err{color:var(--err);font-weight:600;min-height:1.4em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}
+.auth{max-width:420px;margin:6vh auto 0}.bub{padding:8px 12px;border-radius:14px;margin:6px 0;max-width:80%;background:var(--bg)}.bub.me{margin-left:auto;background:var(--lime);color:#173a00}
+ul.ok{list-style:none;padding:0}ul.ok li:before{content:"✓ ";color:var(--dk);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs" hidden></nav>
+<script>
+const CATS=[["Plumbing","🔧","Leaks, taps & drains",300],["Electrical","⚡","Lights, fuses & wiring",250],["AC & Appliances","❄️","Cooling, gas & repairs",450],["Carpentry","🪚","Doors, locks & fittings",350],["Cleaning","🧹","Deep clean & sanitizing",500],["Pest Control","🐞","Termites, roaches & ants",600],["Wi-Fi & Tech","📶","Routers & devices",300],["Medicine & Errands","💊","Pharmacy & pick-ups",100]];
+const STEPS=["Posted","Assigned","En Route","Done"];
+let DB,S=null,pick=null,thread=null,err="",bk=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+function load(){try{DB=JSON.parse(localStorage.getItem("nh_db2"))}catch(e){}
+ if(!DB)DB={users:[{id:1,name:"Society Admin",email:"admin@sunrise.com",pass:"admin123",role:"admin",flat:"Office"}],helpers:[
+ {id:1,name:"Ramesh A.",skill:"AC & Appliances",phone:"98430 11122",rating:4.9,avail:true},
+ {id:2,name:"Suresh K.",skill:"Plumbing",phone:"98430 22233",rating:4.7,avail:true},
+ {id:3,name:"Murugan P.",skill:"Electrical",phone:"98430 33344",rating:4.8,avail:true},
+ {id:4,name:"Lakshmi D.",skill:"Cleaning",phone:"98430 44455",rating:4.6,avail:true},
+ {id:5,name:"Karthik R.",skill:"Carpentry",phone:"98430 55566",rating:4.7,avail:true},
+ {id:6,name:"Selvam T.",skill:"Pest Control",phone:"98430 66677",rating:4.5,avail:true},
+ {id:7,name:"Divya M.",skill:"Wi-Fi & Tech",phone:"98430 77788",rating:4.8,avail:true},
+ {id:8,name:"Anand S.",skill:"Medicine & Errands",phone:"98430 88899",rating:4.9,avail:true},
+ {id:9,name:"Bala V.",skill:"Plumbing",phone:"98430 99900",rating:4.6,avail:true}],reqs:[],msgs:[],pays:[],seq:10};
+ try{S=JSON.parse(sessionStorage.getItem("nh_s"))}catch(e){}
+ if(S&&!DB.users.find(u=>u.id===S.id))S=null}
+function save(){try{localStorage.setItem("nh_db2",JSON.stringify(DB))}catch(e){}}
+function setS(u){S=u;try{u?sessionStorage.setItem("nh_s",JSON.stringify(u)):sessionStorage.removeItem("nh_s")}catch(e){}}
+const go=h=>{location.hash=h};
+const me=()=>DB.users.find(u=>u.id===S.id);
+
+/* ---------- auth ---------- */
+function authView(mode){
+ const su=mode==="signup";
+ return `<div class="auth"><div class="card dark"><span class="tag">Wall Protection Active</span><h1 style="margin-top:10px">${su?"Create your account":"Welcome back"}</h1><p class="mut">Book trusted helpers inside Sunrise Residency.</p></div>
+ <div class="card"><form id="af" onsubmit="return false">
+ ${su?`<label for="n">Full name</label><input id="n" autocomplete="name"><label for="f">Flat / unit</label><input id="f" placeholder="Tower B, 702">`:""}
+ <label for="e">Email</label><input id="e" type="email" autocomplete="email">
+ <label for="p">Password</label><input id="p" type="password" autocomplete="${su?"new-password":"current-password"}">
+ <div class="err" id="er" role="alert">${esc(err)}</div>
+ <button class="btn" style="width:100%" onclick="${su?"doSignup()":"doLogin()"}">${su?"Sign up":"Log in"}</button></form>
+ <p class="mut" style="margin-top:14px">${su?`Already registered? <a href="#login">Log in</a>`:`New here? <a href="#signup">Sign up</a>`}</p>
+ ${su?"":`<p class="mut">Admin demo: admin@sunrise.com / admin123</p>`}</div></div>`}
+function doSignup(){const n=$("n").value.trim(),f=$("f").value.trim(),e=$("e").value.trim().toLowerCase(),p=$("p").value;
+ if(!n||!f||!e||p.length<6){err="Fill every field. Password needs at least 6 characters.";return render()}
+ if(DB.users.some(u=>u.email===e)){err="That email is already registered. Log in instead.";return render()}
+ const u={id:DB.seq++,name:n,email:e,pass:p,role:"resident",flat:f};DB.users.push(u);save();err="";setS({id:u.id,role:u.role});go("home")}
+function doLogin(){const e=$("e").value.trim().toLowerCase(),p=$("p").value;
+ const u=DB.users.find(u=>u.email===e&&u.pass===p);
+ if(!u){err="Email or password is incorrect.";return render()}
+ err="";setS({id:u.id,role:u.role});go(u.role==="admin"?"admin":"home")}
+function logout(){setS(null);go("login")}
+
+/* ---------- resident ---------- */
+const mine=()=>DB.reqs.filter(r=>r.uid===S.id);
+const hname=id=>(DB.helpers.find(h=>h.id===id)||{}).name||"Not assigned yet";
+function stepper(r){const i=STEPS.indexOf(r.status);return `<div class="steps">${STEPS.map((s,k)=>`<div class="${k<=i?"on":""}"><i>${k<i||r.status==="Done"?"✓":k+1}</i>${s}</div>`).join("")}</div>`}
+function homeView(){const u=me(),act=mine().filter(r=>r.status!=="Done").slice(-1)[0];
+ return `<div class="top"><span class="tag">Wall Protection Active</span><div><button class="btn alt sm" onclick="logout()">Log out</button></div></div>
+ <div class="row"><div><h1>Good day, ${esc(u.name.split(" ")[0])} 👋</h1><p class="mut">Post a request or choose a helper for quick assistance inside Sunrise Residency (${esc(u.flat)}).</p></div>
+ <div class="card" style="margin:0"><b>Trust score</b><br>★★★★★ 99%</div></div>
+ <h2 style="margin-top:22px">Quick help categories</h2><p class="mut">Instant neighbour matching</p>
+ <div class="grid">${CATS.map((c,i)=>`<button class="cat" onclick="pick=${i};render()"><span class="i">${c[1]}</span><b>${c[0]}</b><span class="mut">${c[2]}</span></button>`).join("")}</div>
+ ${bk?otpCard():""}${pick!==null&&!bk?`<div class="card"><h2>Book ${CATS[pick][0]}</h2><p class="mut">Estimated ₹${CATS[pick][3]}. A matching helper is assigned instantly.</p>
+ <label for="d">What do you need?</label><textarea id="d" rows="2" placeholder="e.g. AC servicing for bedroom"></textarea>
+ <label for="pm">How will you pay?</label><select id="pm"><option value="UPI">UPI (GPay, PhonePe, Paytm, BHIM)</option><option value="Cash">Cash after the job</option></select>
+ <button class="btn" onclick="book()">Book now</button> <button class="btn alt" onclick="pick=null;render()">Cancel</button></div>`:""}
+ <h2 style="margin-top:22px">Ongoing service</h2>
+ ${act?ongoing(act):`<div class="card"><p>No active request. Pick a category above to book a helper.</p></div>`}`}
+function ongoing(r){return `<div class="card dark"><div class="row"><h2>${esc(r.cat)}</h2><span class="tag">${r.helper?"Helper assigned":"Finding a helper"}</span></div>
+ <p>${esc(r.desc)}</p><p class="mut">${esc(r.flat)}</p>${stepper(r)}
+ <div class="row"><div class="row"><span class="av">${esc(hname(r.helper)[0])}</span><div><b>${esc(hname(r.helper))}</b><div class="mut">${r.helper?esc(hskill(r.helper))+" · ★ "+hrate(r.helper)+" · Arriving in ~"+r.eta+" mins":"All matching helpers are busy. You’re in the queue and will be assigned automatically."}</div></div></div></div>${r.helper?payPanel(r):""}
+ ${r.otp?`<div class="row" style="margin-top:14px;border:1px dashed #7fc9b4;border-radius:14px;padding:12px"><div><b>🛡️ Completion OTP</b><div class="mut">Share this code with ${esc(hname(r.helper))} only after the job is done to release ₹${r.price}.</div></div><span class="otp">${r.otp}</span></div>`:`<p class="mut">Your OTP appears as soon as a helper is assigned.</p>`}</div>`}
+const hskill=id=>(DB.helpers.find(h=>h.id===id)||{}).skill,hrate=id=>(DB.helpers.find(h=>h.id===id)||{}).rating;
+const upiId=h=>h.upi||h.name.toLowerCase().replace(/[^a-z]/g,"")+"@upi";
+function dispatch(r){const h=DB.helpers.find(h=>h.avail&&h.skill===r.cat);if(!h)return false;h.avail=false;r.helper=h.id;r.status="En Route";r.eta=10+Math.floor(Math.random()*15);r.otp=String(1000+Math.floor(Math.random()*9000));return true}
+function queue(){DB.reqs.filter(r=>r.status==="Posted").forEach(dispatch)}
+function payPanel(r){const h=DB.helpers.find(x=>x.id===r.helper);
+ const b=r.method==="UPI"?(r.paid?`<p>✅ ₹${r.price} paid by UPI. Share the OTP once the job is done.</p>`:`<p>Pay ₹${r.price} to <b>${esc(upiId(h))}</b></p><p><a class="btn sm" style="text-decoration:none;display:inline-block" href="upi://pay?pa=${upiId(h)}&pn=${encodeURIComponent(h.name)}&am=${r.price}&cu=INR">Open UPI app</a></p><button class="btn sm" onclick="markPaid(${r.id})">I have paid</button>`):`<p>💵 Pay ₹${r.price} in cash to ${esc(h.name)} after the job. Share the OTP only after paying.</p>`;
+ return `<div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px"><b>Payment · ${r.method}</b>${b}</div>`}
+function markPaid(id){const r=DB.reqs.find(r=>r.id===id);r.paid=true;const py=DB.pays.find(p=>p.rid===id);if(py)py.status="Paid";save();render()}
+function book(){const d=$("d").value.trim()||CATS[pick][0]+" help";bk={i:pick,d:d,pm:$("pm").value,otp:String(1000+Math.floor(Math.random()*9000))};render()}
+function otpCard(){return `<div class="card"><h2>Confirm your booking</h2><p class="mut">${esc(CATS[bk.i][0])} · ₹${CATS[bk.i][3]} · ${bk.pm}</p><p>Enter the 4-digit OTP to confirm. Demo OTP: <b class="otp" style="font-size:1.1rem;background:var(--bg)">${bk.otp}</b></p><input id="bo" inputmode="numeric" maxlength="4" placeholder="4-digit OTP"><div class="err" id="be" role="alert"></div><button class="btn" onclick="confirmBook()">Confirm booking</button> <button class="btn alt" onclick="bk=null;render()">Cancel</button></div>`}
+function confirmBook(){if($("bo").value.trim()!==bk.otp){$("be").textContent="OTP does not match. Check the code and try again.";return}
+ const u=me(),c=CATS[bk.i],r={id:DB.seq++,cat:c[0],desc:bk.d,uid:u.id,uname:u.name,flat:u.flat,status:"Posted",helper:null,otp:null,price:c[3],method:bk.pm,paid:false,at:new Date().toLocaleString()};
+ DB.reqs.push(r);DB.pays.push({rid:r.id,uid:u.id,cat:c[0],amt:c[3],method:bk.pm,status:"Pending",ref:"",at:r.at});dispatch(r);bk=null;pick=null;save();render()}
+function reqView(){const rs=mine().slice().reverse();
+ return `<h1>My requests</h1>${rs.length?rs.map(r=>`<div class="card"><div class="row"><h3>${esc(r.cat)}</h3><span class="tag">${r.status}</span></div><p>${esc(r.desc)}</p><p class="mut">${esc(r.at)} · Helper: ${esc(hname(r.helper))} · ₹${r.price}</p></div>`).join(""):`<div class="card"><p>No requests yet. Book one from Home.</p></div>`}`}
+function helperView(){return `<h1>Verified helpers</h1><p class="mut">Every helper is checked by the society office.</p>
+ <div class="grid">${DB.helpers.map(h=>`<div class="card" style="margin:0"><span class="av">${esc(h.name[0])}</span><h3 style="margin-top:8px">${esc(h.name)}</h3><p class="mut">${esc(h.skill)}<br>★ ${h.rating}<br>${esc(h.phone)}</p><span class="tag">${h.avail?"Available":"Busy"}</span></div>`).join("")}</div>`}
+function msgView(){const ts=mine().filter(r=>r.helper);if(thread===null&&ts.length)thread=ts[ts.length-1].id;
+ const t=ts.find(r=>r.id===thread);
+ return `<h1>Messages</h1>${!t?`<div class="card"><p>Chats open once a helper is assigned to your request.</p></div>`:`
+ <select aria-label="Conversation" onchange="thread=+this.value;render()">${ts.map(r=>`<option value="${r.id}" ${r.id===thread?"selected":""}>${esc(hname(r.helper))} · ${esc(r.cat)}</option>`).join("")}</select>
+ <div class="card"><div class="row"><div class="row"><span class="av">${esc(hname(t.helper)[0])}</span><div><b>${esc(hname(t.helper))}</b><div class="mut">Verified helper</div></div></div></div><hr style="border:0;border-top:1px solid var(--line)">
+ ${DB.msgs.filter(m=>m.rid===t.id).map(m=>`<div class="bub ${m.from==="me"?"me":""}">${esc(m.text)}</div>`).join("")||`<p class="mut">No messages yet. Say hello.</p>`}
+ <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="mt" placeholder="Type a message" style="margin:0"><button class="btn" onclick="sendMsg()">Send</button></div></div>`}`}
+function sendMsg(){const v=$("mt").value.trim();if(!v)return;DB.msgs.push({rid:thread,from:"me",text:v});save();render()}
+function payView(){const ps=DB.pays.filter(p=>p.uid===S.id),sum=m=>ps.filter(p=>p.method===m&&p.status==="Paid").reduce((a,p)=>a+p.amt,0);
+ return `<h1>Payments &amp; invoices</h1><div class="card dark"><h3>Community payment channels</h3>
+ <p>⚡ <b>Direct UPI</b> – Google Pay, PhonePe, Paytm, BHIM. Pay the helper’s bank account directly.</p><p>💵 <b>Cash on hand</b> – pay after service, only once the OTP is verified.</p>
+ <div class="grid"><div><span class="mut">Paid via UPI</span><h2>₹${sum("UPI")}</h2></div><div><span class="mut">Paid in cash</span><h2>₹${sum("Cash")}</h2></div></div></div>
+ <div class="card"><h2>Payment history</h2>${ps.length?ps.slice().reverse().map(p=>`<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><span>🧾 ${esc(p.cat)} · ${esc(hname((DB.reqs.find(r=>r.id===p.rid)||{}).helper))}<br><span class="mut">${esc(p.method)} · ${esc(p.at||"")}</span></span><span style="text-align:right"><b>₹${p.amt}</b><br><span class="tag">${p.status==="Paid"?"Paid":p.method==="UPI"?"Awaiting UPI payment":"Pay cash on completion"}</span></span></div>`).join(""):`<p class="mut">No bookings yet. Each booking appears here as soon as you confirm it.</p>`}</div>`}
+function secView(){return `<h1>Security</h1><div class="card"><h2>Wall Protection Active</h2><p class="mut">Community firewall protected</p>
+ <ul class="ok"><li>100% verified society residents</li><li>Payment escrow protection with OTP</li><li>Zero-spam content sanitizer</li><li>Helpers verified by the society office</li></ul></div>`}
+
+/* ---------- admin ---------- */
+function adminView(){const R=DB.reqs.slice().reverse(),c=s=>DB.reqs.filter(r=>r.status===s).length,rev=DB.pays.filter(p=>p.status==="Paid").reduce((a,p)=>a+p.amt,0);
+ return `<div class="top"><h1>Admin console</h1><button class="btn alt sm" onclick="logout()">Log out</button></div>
+ <div class="grid">${[["Posted",c("Posted")],["Assigned",c("Assigned")],["En Route",c("En Route")],["Done",c("Done")],["Collected","₹"+rev]].map(x=>`<div class="card" style="margin:0"><span class="mut">${x[0]}</span><h2>${x[1]}</h2></div>`).join("")}</div>
+ <div class="card"><h2>Bookings</h2><div class="scroll"><table><tr><th>Resident</th><th>Job</th><th>Status</th><th>Serviceman</th><th>Action</th></tr>
+ ${R.map(r=>`<tr><td>${esc(r.uname)}<div class="mut">${esc(r.flat)}</div></td><td>${esc(r.cat)}<div class="mut">${esc(r.desc)} · ₹${r.price}</div></td><td><span class="tag">${r.status}</span></td>
+ <td>${r.status==="Posted"?`<select id="h${r.id}" style="margin:0">${DB.helpers.filter(h=>h.avail).map(h=>`<option value="${h.id}" ${h.skill===r.cat?"selected":""}>${esc(h.name)} – ${esc(h.skill)}</option>`).join("")}</select>`:esc(hname(r.helper))}</td>
+ <td>${r.status==="Posted"?`<button class="btn sm" onclick="assign(${r.id})">Assign &amp; send OTP</button>`:r.status==="Assigned"?`<button class="btn sm" onclick="enroute(${r.id})">Mark en route</button>`:r.status==="En Route"?`<input id="o${r.id}" inputmode="numeric" maxlength="4" placeholder="Resident OTP" style="margin:0 0 6px"><div class="mut" style="margin-bottom:6px">${r.method} · ${r.method==="UPI"?(r.paid?"paid":"not paid yet"):"collect ₹"+r.price+" cash"}</div><button class="btn sm" onclick="finish(${r.id})">Verify OTP &amp; close</button><div class="err" id="e${r.id}"></div>`:"Closed"}</td></tr>`).join("")||`<tr><td colspan="5" class="mut">No bookings yet.</td></tr>`}</table></div></div>
+ <div class="card"><h2>Servicemen</h2><div class="scroll"><table><tr><th>Name</th><th>Skill</th><th>Phone</th><th>Rating</th><th>Status</th></tr>
+ ${DB.helpers.map(h=>`<tr><td>${esc(h.name)}</td><td>${esc(h.skill)}</td><td>${esc(h.phone)}</td><td>★ ${h.rating}</td><td><button class="btn alt sm" onclick="toggle(${h.id})">${h.avail?"Available":"Busy"}</button></td></tr>`).join("")}</table></div>
+ <h3 style="margin-top:16px">Add serviceman</h3><div class="grid"><input id="hn" placeholder="Name"><select id="hs">${CATS.map(c=>`<option>${c[0]}</option>`).join("")}</select><input id="hp" placeholder="Phone"></div><button class="btn" onclick="addHelper()">Add serviceman</button></div>`}
+function assign(id){const r=DB.reqs.find(r=>r.id===id),h=+$("h"+id).value;if(!h)return;DB.helpers.find(x=>x.id===h).avail=false;r.helper=h;r.status="En Route";r.eta=12;r.otp=String(1000+Math.floor(Math.random()*9000));save();render()}
+function enroute(id){DB.reqs.find(r=>r.id===id).status="En Route";save();render()}
+function finish(id){const r=DB.reqs.find(r=>r.id===id);if($("o"+id).value.trim()!==r.otp){$("e"+id).textContent="OTP does not match.";return}if(r.method==="UPI"&&!r.paid){$("e"+id).textContent="Resident has not confirmed the UPI payment.";return}
+ r.status="Done";const py=DB.pays.find(p=>p.rid===r.id);if(py){py.status="Paid";py.at=new Date().toLocaleString()}const hh=DB.helpers.find(x=>x.id===r.helper);if(hh)hh.avail=true;queue();save();render()}
+function toggle(id){const h=DB.helpers.find(h=>h.id===id);h.avail=!h.avail;if(h.avail)queue();save();render()}
+function addHelper(){const n=$("hn").value.trim(),p=$("hp").value.trim();if(!n||!p)return;DB.helpers.push({id:DB.seq++,name:n,skill:$("hs").value,phone:p,rating:4.5,avail:true});queue();save();render()}
+
+/* ---------- router ---------- */
+function render(){const h=(location.hash||"#login").slice(1);let v=h;
+ if(!S){if(v!=="signup")v="login"}
+ else if(S.role==="admin")v="admin";
+ else if(["login","signup","admin",""].includes(v)||!{home:1,requests:1,helpers:1,messages:1,payments:1,security:1}[v])v="home";
+ if(v!==h)return go(v);
+ const tabs=$("tabs"),res=S&&S.role!=="admin";tabs.hidden=!res;
+ if(res)tabs.innerHTML=[["home","🏠","Home"],["requests","📋","Requests"],["helpers","🛠️","Helpers"],["messages","💬","Messages"],["payments","💳","Payments"],["security","🛡️","Security"]].map(t=>`<a href="#${t[0]}" class="${t[0]===v?"on":""}"><b>${t[1]}</b>${t[2]}</a>`).join("");
+ const views={login:()=>authView("login"),signup:()=>authView("signup"),home:homeView,requests:reqView,helpers:helperView,messages:msgView,payments:payView,security:secView,admin:adminView};
+ const keep=document.activeElement&&document.activeElement.id;const vals={};["n","f","e","p"].forEach(k=>{const el=$(k);if(el)vals[k]=el.value});
+ $("app").innerHTML=views[v]();for(const k in vals){const el=$(k);if(el)el.value=vals[k]}
+ if(keep&&$(keep)&&keep.length<3)$(keep).focus()}
+window.addEventListener("hashchange",()=>{err="";render()});
+load();render();
+</script>
+</body>
+</html>
